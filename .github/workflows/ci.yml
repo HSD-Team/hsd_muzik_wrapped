@@ -1,0 +1,18 @@
+# HSD Dart CI: her PR'da analiz ve testleri çalıştırır.
+name: Dart CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    container: dart:stable
+    steps:
+      - uses: actions/checkout@v7
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
